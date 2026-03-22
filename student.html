@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESCR Attendance System</title>
+    <link rel="stylesheet" href="student.css">
+    <style>
+       
+
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo-area">
+            <div class="logo-icon"></div>
+            <div class="logo-text"><h1>ESCR</h1><p>Attendance System</p></div>
+        </div>
+        <div class="user-card">
+            <div class="user-card-img"></div>
+            <div class="user-card-info"><h4>Juan Tamad</h4><p>Information Technology</p></div>
+        </div>
+        <ul class="nav">
+            <li class="active" onclick="switchTab('dashboard', this)">Dashboard</li>
+            <li onclick="switchTab('subjects', this)">Subjects</li>
+            <li onclick="switchTab('schedule', this)">Schedule</li>
+            <li onclick="switchTab('profile', this)">Profile</li>
+        </ul>
+        <div class="logout">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+            Logout
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <section id="dashboard" class="section active">
+            <div class="stats-container">
+                <div class="stat-box"><h3>Subjects</h3><div class="num">7</div><p>This Semester</p></div>
+                <div class="stat-box"><h3>Present</h3><div class="num">34</div><p>Today</p></div>
+                <div class="stat-box"><h3>Absent</h3><div class="num">7</div><p>Today</p></div>
+            </div>
+
+            <div class="dash-layout">
+                <div class="card dash-left">
+                    <h3 class="card-title">Class Schedule</h3>
+                    <div class="calendar">
+                        <div class="cal-head">Sun</div><div class="cal-head">Mon</div><div class="cal-head">Tue</div><div class="cal-head">Wed</div><div class="cal-head">Thu</div><div class="cal-head">Fri</div><div class="cal-head">Sat</div>
+                        <div class="cal-day">1</div><div class="cal-day">2</div><div class="cal-day">3</div><div class="cal-day">4</div><div class="cal-day">5</div><div class="cal-day">6</div><div class="cal-day">7</div>
+                        <div class="cal-day">8</div><div class="cal-day">9</div><div class="cal-day">10</div><div class="cal-day">11</div><div class="cal-day">12<div class="dot green"></div></div><div class="cal-day">13</div><div class="cal-day">14</div>
+                        <div class="cal-day">15</div><div class="cal-day">16<div class="dot yellow"></div></div><div class="cal-day">17<div class="dot yellow"></div></div><div class="cal-day">18<div class="dot yellow"></div></div><div class="cal-day">19<div class="dot yellow"></div></div><div class="cal-day">20</div><div class="cal-day">21</div>
+                        <div class="cal-day">22</div><div class="cal-day">23</div><div class="cal-day">24</div><div class="cal-day">25</div><div class="cal-day">26</div><div class="cal-day">27</div><div class="cal-day">28</div>
+                        <div class="cal-day">29</div><div class="cal-day">30</div><div></div>
+                    </div>
+                    <div class="cal-legend"><div><div class="dot yellow"></div> Classes</div><div><div class="dot green"></div> Today</div></div>
+                </div>
+
+                <div class="card dash-right">
+                    <h3 class="card-title">Today’s Classes</h3>
+                    
+                    <div class="class-card">
+                        <div class="cc-top"><span>9:00 AM</span><span>Comlab 1</span></div>
+                        <div class="cc-mid">Subject Name</div>
+                        <div class="cc-bot"><span>Prof. Name</span><button class="btn-attend">Attend</button></div>
+                    </div>
+                    <div class="class-card">
+                        <div class="cc-top"><span>9:00 AM</span><span>Comlab 1</span></div>
+                        <div class="cc-mid">Subject Name</div>
+                        <div class="cc-bot"><span>Prof. Name</span><button class="btn-attend">Attend</button></div>
+                    </div>
+                    <div class="class-card">
+                        <div class="cc-top"><span>9:00 AM</span><span>Comlab 1</span></div>
+                        <div class="cc-mid">Subject Name</div>
+                        <div class="cc-bot"><span>Prof. Name</span><button class="btn-attend">Attend</button></div>
+                    </div>
+
+                    <button class="btn-full" onclick="switchTab('schedule', document.querySelectorAll('.nav li')[2])">View Full Schedule</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="subjects" class="section">
+            <div class="page-header"><h2>Subjects</h2><p>Manage and view your enrolled subjects</p></div>
+            <div class="toolbar">
+                <div class="search-wrap">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input type="text" placeholder="Search subject...">
+                </div>
+                <select><option>All Semester</option></select>
+            </div>
+            <div class="subj-grid" id="subj-grid"></div>
+        </section>
+
+        <section id="schedule" class="section">
+            <div class="page-header"><h2>Schedule</h2><p>View and manage your weekly class with your calendar</p></div>
+            <div class="card" style="padding: 40px;">
+                <div class="sched-top">
+                    <h3>Class Schedule</h3>
+                    <div class="sched-year" id="s-year">2026</div>
+                    <div class="sched-nav">
+                        <button onclick="navMonth(-1)">◀</button>
+                        <span id="s-month" style="min-width: 90px; text-align: center;">March</span>
+                        <button onclick="navMonth(1)">▶</button>
+                    </div>
+                </div>
+                <div class="calendar" style="gap: 40px 0;">
+                    <div class="cal-head">Sun</div><div class="cal-head">Mon</div><div class="cal-head">Tue</div><div class="cal-head">Wed</div><div class="cal-head">Thu</div><div class="cal-head">Fri</div><div class="cal-head">Sat</div>
+                    <div id="calendar-days"></div>
+                </div>
+                <div class="cal-legend" style="margin-top: 40px;"><div><div class="dot yellow"></div> Classes</div><div><div class="dot green"></div> Today</div></div>
+            </div>
+        </section>
+
+        <section id="profile" class="section">
+            <div class="page-header"><h2>Profile</h2><p>View and manage account information</p></div>
+            <div class="card prof-container">
+                <div class="prof-header">
+                    <div class="prof-user">
+                        <div class="avatar-wrapper" id="avatar-container" onclick="triggerFileUpload()">
+                            <img src="" alt="" class="avatar-img" id="profile-img-preview" style="display:none;">
+                            <div class="avatar-overlay">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 5px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                                Upload
+                            </div>
+                            <input type="file" id="file-upload" accept="image/*" style="display: none;" onchange="previewImage(event)">
+                        </div>
+                        <div class="prof-info">
+                            <h3>Juan Tamad</h3>
+                            <p>BS Information Technology</p>
+                            <p>3rd Year - Irregular Student</p>
+                        </div>
+                    </div>
+                    <button class="btn-edit" id="btn-edit-prof" onclick="toggleEditMode()">Edit Profile</button>
+                </div>
+
+                <div>
+                    <div class="info-row"><span class="info-label">Full Name:</span><span class="info-value">Juan D. Tamad</span></div>
+                    <div class="info-row"><span class="info-label">Email:</span><span class="info-value">juand.tamad@gmail.com</span></div>
+                    <div class="info-row"><span class="info-label">Phone Number:</span><span class="info-value">09123456789</span></div>
+                    <div class="info-row"><span class="info-label">Course:</span><span class="info-value">BS Information Technology</span></div>
+                    <div class="info-row"><span class="info-label">Year:</span><span class="info-value">3rd</span></div>
+                    <div class="info-row"><span class="info-label">Student Type:</span><span class="info-value">Irregular</span></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+
+     <script src="student.js"></script>
+</body>
+</html>
